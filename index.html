@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Sunny & Kriti Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Great+Vibes&family=Cinzel:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body, html { height: 100%; width: 100%; overflow-x: hidden; background: #fdf8ee; }
+  
+  #envelope-cover {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(145deg,#f9e8c4, #f2d080, #e8b84b);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: transform 0.8s ease-in-out, opacity 0.6s ease;
+    height: 100vh; height: -webkit-fill-available;
+  }
+  
+  #envelope-cover.opened { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+  
+  .env-logo {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: linear-gradient(135deg,#c9a84c,#f2d888,#8b6914);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: #fff;
+    box-shadow: 0 0 25px rgba(201,168,76,0.8); margin-bottom: 20px;
+  }
+
+  .env-title { font-family: 'Great Vibes', cursive; font-size: 3rem; color: #6b1a2a; text-align: center; }
+  .env-btn {
+    margin-top: 30px; padding: 15px 35px; border-radius: 50px; border: none;
+    background: #6b1a2a; color: #f2d888; font-family: 'Cinzel', serif; cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+  #main-content { display: none; padding: 60px 20px; text-align: center; }
+  #main-content.show { display: block; }
+</style>
+</head>
+<body>
+
+<div id="envelope-cover" onclick="openInv()">
+  <div class="env-logo">S&K</div>
+  <div class="env-title">Sunny & Kriti</div>
+  <p style="font-family:'Cinzel'; letter-spacing:3px; color:#8b5a14; margin-top:10px;">Wedding Invitation</p>
+  <button class="env-btn">TAP TO OPEN</button>
+</div>
+
+<div id="main-content">
+  <h2 style="color:#c9a84c; font-family:'Cinzel';">|| Shree Ganeshay Namah ||</h2>
+  <h1 style="font-family:'Great Vibes'; font-size:4rem; color:#6b1a2a; margin:30px 0;">Sunny & Kriti</h1>
+  <p style="font-family:'Cormorant Garamond'; font-size:1.5rem;">Save the Date</p>
+  <p style="font-family:'Cinzel'; font-size:2rem; font-weight:bold; color:#8b5a14; margin-top:20px;">25 . 04 . 2026</p>
+</div>
+
+<script>
+  function openInv() {
+    document.getElementById('envelope-cover').classList.add('opened');
+    document.getElementById('main-content').classList.add('show');
+    setTimeout(() => { window.scrollTo(0,0); }, 50);
+  }
+</script>
+</body>
+</html>
